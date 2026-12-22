@@ -12,3 +12,5 @@
 .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.form-actions .submit{margin-top:0}.wa-send{background:#25d366;color:#fff;transition:transform .2s}.wa-send:hover{transform:translateY(-2px)}
 @media(max-width:650px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}}
 @media(max-width:650px){.utility a,.site-links a,.footer>a:last-child,.text-link{display:inline-block;padding:6px 0}.utility{height:auto;min-height:31px}}
+/* Large screens: keep content within a max width, backgrounds stay full-bleed */
+@media(min-width:901px){:root{--gutter:max(7%,calc((100% - 1360px)/2))}.utility,.header,.hero,.section,.footer,.page-hero,.site-links{padding-left:var(--gutter);padding-right:var(--gutter)}.hero-bottom{left:var(--gutter);right:var(--gutter)}}
