@@ -8,7 +8,7 @@ Run `node server.js` from this folder and open `http://127.0.0.1:8080`.
 
 No Node.js? Run `python3 -m http.server 8080 --bind 127.0.0.1` from this folder instead. It serves the same pages, but a missing page shows Python's plain error instead of `404.html`.
 
-The enquiry form opens an email to `info@scripnix.com`. Product, service and contact details should be checked before launch.
+The enquiry form opens WhatsApp with the visitor’s details prefilled. Product, service and contact details should be checked before launch.
 
 ## SEO files
 

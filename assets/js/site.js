@@ -30,7 +30,7 @@
     return [
       `Name: ${data.get('name')}`,
       `Company: ${data.get('company') || 'Not provided'}`,
-      `Email: ${data.get('email')}`,
+      `Email: ${data.get('email') || 'Not provided'}`,
       `Phone: ${data.get('phone') || 'Not provided'}`,
       `Service: ${data.get('service') || 'Not specified'}`,
       '',
@@ -41,12 +41,6 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const subject = `Digital & IT enquiry — ${form.elements.service.value || 'New conversation'}`;
-    window.location.href = `mailto:info@scripnix.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(enquiryText())}`;
-  });
-
-  const waSend = document.querySelector('#wa-send');
-  if (waSend) waSend.addEventListener('click', () => {
     if (!form.reportValidity()) return;
     const text = `New enquiry from digital.scripnix.com\n${enquiryText()}`;
     window.open(`https://wa.me/919205004912?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
