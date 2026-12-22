@@ -1,10 +1,12 @@
 # Scripnix Digital
 
-The root page is the Scripnix Digital & IT website. It introduces digital marketing, cloud, AI, IT consulting, software automation, data services and an enquiry form.
+The root page is the Scripnix Digital & IT website. It introduces digital marketing, cloud, AI, IT consulting, software automation, customer engagement and an enquiry form.
 
 ## Run locally
 
 Run `node server.js` from this folder and open `http://127.0.0.1:8080`.
+
+No Node.js? Run `python3 -m http.server 8080 --bind 127.0.0.1` from this folder instead. It serves the same pages, but a missing page shows Python's plain error instead of `404.html`.
 
 The enquiry form opens an email to `info@scripnix.com`. Product, service and contact details should be checked before launch.
 
@@ -13,7 +15,7 @@ The enquiry form opens an email to `info@scripnix.com`. Product, service and con
 - `robots.txt` and `sitemap.xml` point search engines at https://digital.scripnix.com/. Update `<lastmod>` in the sitemap when the page changes, and add a `<url>` for every new page.
 - The homepage's `<head>` holds the canonical URL, social sharing tags (Open Graph / Twitter) and the business details as JSON-LD structured data. Keep the email, phone and services there in step with the page.
 - Shared stylesheet and script: `assets/css/site.css` and `assets/js/site.js`, used by every page.
-- Logo: `assets/img/logo.png` (header and footer), `assets/img/logo-512.png` (structured data). Icons: `favicon.ico`, `assets/img/icon-192.png`, `apple-touch-icon.png`. Share image: `assets/og-image.png` (1200×630).
+- Logo: `assets/img/logo.png` (header and footer), `assets/img/logo-512.png` (structured data). Icons: `favicon.ico`, `assets/img/icon-192.png`, `apple-touch-icon.png`. Share image: `assets/og-image.png` (1200×630). When you replace it, raise the `?v=` number on its `og:image` and `twitter:image` URLs on every page, so WhatsApp, LinkedIn and others fetch the new one.
 
 ## Service pages
 
