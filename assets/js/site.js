@@ -31,7 +31,7 @@
       `Name: ${data.get('name')}`,
       `Company: ${data.get('company') || 'Not provided'}`,
       `Email: ${data.get('email') || 'Not provided'}`,
-      `Phone: ${data.get('phone') || 'Not provided'}`,
+      `Phone: ${data.get('phone')}`,
       `Service: ${data.get('service') || 'Not specified'}`,
       '',
       'Message:',
