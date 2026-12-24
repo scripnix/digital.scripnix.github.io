@@ -29,7 +29,7 @@ Each service has its own page under `services/<name>/index.html` (for example `s
 
 ## Analytics and cookie consent
 
-- `assets/js/tracking.js` loads in every page's `<head>`, just above the Google Tag Manager script (`GTM-PG9FK9GS`). Keep that order: consent has to be set before the tag runs. Raise its `?v=` number on every page when you change it.
+- `assets/js/tracking.js` loads in every page's `<head>`, just above the Google Tag Manager script (`GTM-NPD7ZDNB`). Keep that order: consent has to be set before the tag runs. Raise its `?v=` number on every page when you change it.
 - Visitors in the EU/EEA, UK and Switzerland see a cookie banner, and no analytics cookies are set until they accept. Everyone else sees no banner.
 - Enquiry events: `whatsapp_click`, `phone_click` and `email_click` (with `link_location`), and `generate_lead` when the enquiry form opens WhatsApp (with `method` and `service`).
 - Browsing events: `cta_click`, `service_click` and `menu_click` (with `link_text` and `link_location`), and `faq_open` (with `question`). Page views, scrolls, outbound clicks, downloads and form starts come from Analytics' enhanced measurement, so don't add them here.
