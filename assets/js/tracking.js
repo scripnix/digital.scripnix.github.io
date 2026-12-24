@@ -42,21 +42,14 @@ window.clarity = window.clarity || function () { (window.clarity.q = window.clar
     if (link.closest('#contact')) return 'contact section';
     return 'page';
   };
-  const eventFor = href => {
-    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return 'whatsapp_click';
-    if (/^tel:/i.test(href)) return 'phone_click';
-    if (/^mailto:/i.test(href)) return 'email_click';
-    return null;
-  };
   // Page views, scrolls, outbound links, downloads and form starts come from Analytics' own enhanced measurement.
   const labelOf = element => element.textContent.replace(/[↗↘↓]/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link) return;
-    const contact = eventFor(link.href);
-    if (contact) {
-      gtag('event', contact, { link_location: placeOf(link) });
-    } else if (link.matches('.button, .quote-top, .text-link')) {
+    // Tag Manager counts WhatsApp, phone and email clicks. Sending them here too would count them twice.
+    if (/^(tel:|mailto:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(link.href)) return;
+    if (link.matches('.button, .quote-top, .text-link')) {
       gtag('event', 'cta_click', { link_text: labelOf(link), link_location: link.matches('.quote-top') ? 'header' : placeOf(link) });
     } else if (link.pathname.startsWith('/services/')) {
       gtag('event', 'service_click', { link_text: labelOf(link), link_location: link.closest('.site-links') ? 'footer links' : link.closest('.related') ? 'other services' : placeOf(link) });

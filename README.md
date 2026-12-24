@@ -31,6 +31,7 @@ Each service has its own page under `services/<name>/index.html` (for example `s
 
 - `assets/js/tracking.js` loads in every page's `<head>`, just above the Google Tag Manager script (`GTM-NPD7ZDNB`). Keep that order: the cookie rules have to be set before the tag runs. Raise its `?v=` number on every page when you change it.
 - There is no cookie banner. For visitors in the EU/EEA, UK and Switzerland, `tracking.js` keeps Google Analytics and Microsoft Clarity cookies off. Everyone else is tracked normally.
-- Enquiry events: `whatsapp_click`, `phone_click` and `email_click` (with `link_location`), and `generate_lead` when the enquiry form opens WhatsApp (with `method` and `service`).
+- `whatsapp_click`, `phone_click` and `email_click` (with `link_location`) are sent by Tag Manager, not the website code. Don't add them to `tracking.js`, or clicks will be counted twice.
+- `tracking.js` sends `generate_lead` when the enquiry form opens WhatsApp (with `method` and `service`).
 - Browsing events: `cta_click`, `service_click` and `menu_click` (with `link_text` and `link_location`), and `faq_open` (with `question`). Page views, scrolls, outbound clicks, downloads and form starts come from Analytics' enhanced measurement, so don't add them here.
 - Never add names, emails, phone numbers or messages to an event.
