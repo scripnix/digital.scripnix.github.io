@@ -1,6 +1,6 @@
 # Scripnix Digital
 
-The root page is the Scripnix Digital & IT website. It introduces digital marketing, cloud, AI, IT consulting, software automation, customer engagement and an enquiry form.
+The root page is the Scripnix Digital & IT website. It introduces digital marketing, customer engagement, automation, cloud, AI, IT consulting and an enquiry form.
 
 ## Run locally
 
@@ -14,6 +14,8 @@ The enquiry form opens WhatsApp with the visitor’s details prefilled. Product,
 
 - `robots.txt` and `sitemap.xml` point search engines at https://digital.scripnix.com/. Update `<lastmod>` in the sitemap when the page changes, and add a `<url>` for every new page.
 - The homepage's `<head>` holds the canonical URL, social sharing tags (Open Graph / Twitter) and the business details as JSON-LD structured data. Keep the email, phone and services there in step with the page.
+- `2e740db8eb3f87422dc9eaa6f88aee59.txt` is the IndexNow key file. It lets us tell Bing about changed pages straight away. Keep it in the root folder, and don't rename it or change its contents. The key is public by design, not a password.
+- `.github/workflows/indexnow.yml` runs `tools/indexnow.py` after every push to `main`. It waits until the site is live, then sends the pages whose `index.html` changed to IndexNow. To send every page in the sitemap, open Actions > IndexNow on GitHub and choose "Run workflow". A failed run doesn't affect the site.
 - Shared stylesheet and script: `assets/css/site.css` and `assets/js/site.js`, used by every page.
 - Logo: `assets/img/logo.png` (header and footer), `assets/img/logo-512.png` (structured data). Icons: `favicon.ico`, `assets/img/icon-192.png`, `apple-touch-icon.png`. Share image: `assets/og-image.png` (1200×630). When you replace it, raise the `?v=` number on its `og:image` and `twitter:image` URLs on every page, so WhatsApp, LinkedIn and others fetch the new one.
 
