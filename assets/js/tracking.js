@@ -1,80 +1,38 @@
-// Analytics consent and enquiry tracking, loaded in the <head> of every page.
+// Analytics cookie rules and enquiry tracking, loaded in the <head> of every page.
 // It must run before the Google Tag Manager script, so keep it above that tag and never add async or defer.
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
+// Holds Clarity commands until Tag Manager loads Clarity.
+window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
 
 (() => {
-  // EU/EEA countries and their separately coded territories, plus the UK and Switzerland.
-  const CONSENT_REGIONS = [
+  // There is no cookie banner. Visitors in the EU/EEA and their separately coded territories, the UK and Switzerland
+  // cannot agree to cookies, so Google Analytics and Clarity run without cookies there.
+  const NO_COOKIE_REGIONS = [
     'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
     'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'AX', 'GF', 'GP', 'MF', 'MQ', 'RE', 'YT',
     'GB', 'CH'
   ];
-  const KEY = 'analytics-consent'; // 'granted' or 'denied'
-  const readChoice = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const saveChoice = value => { try { localStorage.setItem(KEY, value); } catch { /* storage blocked: ask again next time */ } };
-
-  // Visitors in these regions get no analytics or advertising cookies until they accept.
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'denied',
-    region: CONSENT_REGIONS
+    region: NO_COOKIE_REGIONS
   });
-  const applyChoice = value => gtag('consent', 'update', { analytics_storage: value });
-  const saved = readChoice();
-  if (saved === 'granted' || saved === 'denied') applyChoice(saved);
   gtag('js', new Date());
 
-  // Cloudflare reports the visitor's country. If that fails, fall back to the device's time zone.
-  const needsConsent = async () => {
-    try {
-      const response = await fetch('/cdn-cgi/trace');
-      const country = response.ok && (await response.text()).match(/^loc=([A-Z]{2})$/m)?.[1];
-      if (country && country !== 'XX') return CONSENT_REGIONS.includes(country);
-    } catch { /* use the fallback */ }
-    return /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-  };
-
-  const removeAnalyticsCookies = () => {
-    const parts = location.hostname.split('.');
-    document.cookie.split('; ').map(c => c.split('=')[0]).filter(name => /^_ga(_|$)/.test(name)).forEach(name => {
-      document.cookie = `${name}=; Max-Age=0; path=/`;
-      for (let i = 0; i < parts.length - 1; i++) {
-        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${parts.slice(i).join('.')}`;
-      }
-    });
-  };
-
-  const showBanner = () => {
-    if (document.querySelector('.consent')) return;
-    const banner = document.createElement('section');
-    banner.className = 'consent';
-    banner.setAttribute('aria-label', 'Cookie choices');
-    banner.innerHTML = '<p>May we use Google Analytics cookies to see how visitors use this site? If you decline, no analytics cookies are set, and Google receives only limited, cookie-free signals. You can change your choice under “Cookie settings” at the bottom of the page.</p>'
-      + '<div><button type="button" data-choice="denied">Decline</button><button type="button" data-choice="granted">Accept</button></div>';
-    banner.addEventListener('click', event => {
-      const choice = event.target.closest('button')?.dataset.choice;
-      if (!choice) return;
-      saveChoice(choice);
-      applyChoice(choice);
-      if (choice === 'denied') removeAnalyticsCookies();
-      banner.remove();
-    });
-    document.body.append(banner);
-  };
-
-  const setUpConsent = async () => {
-    if (!saved && !(await needsConsent())) return;
-    const settings = document.createElement('button');
-    settings.type = 'button';
-    settings.className = 'consent-settings';
-    settings.textContent = 'Cookie settings';
-    settings.addEventListener('click', showBanner);
-    document.querySelector('.footer')?.lastElementChild.before(settings);
-    if (!saved) showBanner();
-  };
+  // Tell Clarity directly: in testing it did not pick up Google's consent signal.
+  const setClarityCookies = value => window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: value });
+  const europeanTimeZone = /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  if (europeanTimeZone) setClarityCookies('denied');
+  // Cloudflare reports the visitor's country. If that fails, the time zone decides.
+  fetch('/cdn-cgi/trace').then(response => response.ok ? response.text() : '').then(text => {
+    const country = text.match(/^loc=([A-Z]{2})$/m)?.[1];
+    if (!country || country === 'XX') return;
+    if (NO_COOKIE_REGIONS.includes(country)) setClarityCookies('denied');
+    else if (europeanTimeZone) setClarityCookies('granted');
+  }).catch(() => { /* the time zone decides */ });
 
   // Enquiry events. Never send what a visitor typed (name, email, phone, message) to Analytics.
   const placeOf = link => {
@@ -118,7 +76,4 @@ function gtag() { dataLayer.push(arguments); }
       service: event.target.elements.service.value || 'Not specified'
     });
   });
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setUpConsent);
-  else setUpConsent();
 })();
